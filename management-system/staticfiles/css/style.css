@@ -1,0 +1,124 @@
+:root{
+    --bg-color:#dcdede;
+    --bg-side-color:#0C2B4E;
+    --bg-view-button:#0F67B1;
+    --bg-add-color-light:#0F67B1;
+    --bg-add-color-dark:#0e5691;
+    --bg-cancel-color:#9c9d9d;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.main-navbar {
+    min-height: 60px;
+    background-color: #ffffff;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.main-navbar .navbar-brand {
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.sidebar {
+    background-color: var(--bg-side-color);
+    min-height: calc(100vh - 60px);
+}
+
+.sidebar .nav-link,
+.offcanvas .nav-link {
+    color: #b8c4d6;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    transition: 0.2s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active,
+.offcanvas .nav-link:hover,
+.offcanvas .nav-link.active {
+    background-color: #2d405b;
+    color: #ffffff;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.main-content {
+    padding: 15px;
+    min-width: 0;
+}
+
+.view-btn{
+    border:1px solid var(--bg-view-button) !important;
+    color: var(--bg-view-button);
+}
+
+.view-btn:hover{
+    background-color: var(--bg-view-button) ;
+    color: #ffffff;
+}
+
+.add-data{
+    background-color: var(--bg-add-color-light);
+    border: 1px solid var(--bg-add-color-dark);
+    color: #ffffff;
+}
+
+.add-data:hover{
+    background-color: var(--bg-add-color-dark);
+    color: #ffffff;
+}
+
+.cancel-data{
+    border: 1px solid var(--bg-cancel-color);
+    color: var(--bg-cancel-color);
+}
+
+.cancel-data:hover{
+    background-color: var(--bg-cancel-color);
+    color: #ffffff;
+}
+
+@media (min-width: 768px) {
+    .main-navbar {
+        min-height: 65px;
+    }
+
+    .main-navbar .navbar-brand {
+        font-size: 17px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-navbar .navbar-brand {
+        font-size: 19px;
+    }
+
+    .main-content {
+        padding: 30px;
+    }
+
+    .card-body {
+        padding: 24px;
+    }
+}
+
+
+
+

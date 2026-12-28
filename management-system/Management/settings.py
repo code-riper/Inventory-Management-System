@@ -10,6 +10,15 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / ".env")
+
+
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +29,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure--dd4c-&qd1bonqs07k-0fddgft&da8l)uy00@#6z=bxnkw)*^j'
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 
 # Application definition
@@ -44,6 +53,7 @@ AUTH_USER_MODEL = "myapp.User"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -57,8 +67,7 @@ ROOT_URLCONF = 'Management.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates',
-                 BASE_DIR / 'myapp' / 'templates'],
+        'DIRS': [BASE_DIR / 'templates', BASE_DIR / 'myapp' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -78,14 +87,18 @@ WSGI_APPLICATION = 'Management.wsgi.application'
 
 DATABASES = {
     'default': {
-        # 'ENGINE': 'django.db.backends.sqlite3',
-        # 'NAME': BASE_DIR / 'db.sqlite3',
-        'NAME': 'inventory_management',
-        'ENGINE':'mysql.connector.django',
-        'HOST':'127.0.0.1',
-        'PORT': 3306,
-        'USER': 'root',
-        'PASSWORD': 'inhlmldy3(P)',
+        'ENGINE': 'mysql.connector.django',
+        'NAME': os.environ.get('TIDB_DATABASE'),
+        'HOST': os.environ.get('TIDB_HOST'),
+        'PORT': os.environ.get('TIDB_PORT'),
+        'USER': os.environ.get('TIDB_USER'),
+        'PASSWORD': os.environ.get('TIDB_PASSWORD'),
+        'OPTIONS': {
+            'use_pure': True,
+            'ssl_ca': str(BASE_DIR / 'certificates' / 'ca.pem'),
+            'ssl_verify_cert': True,
+            'ssl_verify_identity': True,
+        },
     }
 }
 
@@ -125,6 +138,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email
