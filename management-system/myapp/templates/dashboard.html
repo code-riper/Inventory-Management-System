@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block page_content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3 class="fw-bold">Dashboard</h3>
+        <p class="text-muted">Overview of your inventory.</p>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted">Total Products</p>
+                            <h3>{{ total_products }}</h3>
+                        </div>
+                        <i class="bi bi-box-seam fs-1 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted">Categories</p>
+                            <h3>{{ total_categories }}</h3>
+                        </div>
+                        <i class="bi bi-grid fs-1 text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted">Total Suppliers</p>
+                            <h3>{{ total_suppliers }}</h3>
+                        </div>
+                        <i class="bi bi-truck fs-1 text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted">Total Sales</p>
+                            <h3>{{ total_sales }}</h3>
+                        </div>
+                        <i class="bi bi-cart-check fs-1 text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted">Total Purchases</p>
+                            <h3>{{ total_purchases }}</h3>
+                        </div>
+                        <i class="bi bi-cart-plus fs-1 text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted">Low Stock Products</p>
+                            <h3>{{ low_stock_products }}</h3>
+                        </div>
+                        <i class="bi bi-exclamation-triangle fs-1 text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="row g-4 mt-2">
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0">Recent Sales</h5>
+            </div>
+
+            <div class="card-body table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for sale in recent_sales %}
+                        <tr>
+                            <td>{{ sale.id }}</td>
+                            <td>{{ sale.customer_name }}</td>
+                            <td>{{ sale.sale_date }}</td>
+                            <td>₹{{ sale.total_amount }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">
+                                No sales available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <a href="{% url 'sale_list' %}" class="btn btn-sm btn-outline-primary">View All Sales</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0">Recent Purchases</h5>
+            </div>
+
+            <div class="card-body table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Supplier</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for purchase in recent_purchases %}
+                        <tr>
+                            <td>{{ purchase.id }}</td>
+                            <td>{{ purchase.supplier.name }}</td>
+                            <td>{{ purchase.purchase_date }}</td>
+                            <td>₹{{ purchase.total_amount }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">
+                                No purchases available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <a href="{% url 'purchase_list' %}" class="btn btn-sm btn-outline-primary">
+                    View All Purchases
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

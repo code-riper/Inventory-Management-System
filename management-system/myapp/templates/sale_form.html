@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Create Sale{% endblock %}
+
+{% block page_content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3 class="fw-bold">Create Sale</h3>
+        <p class="text-muted">Record customer sales and update inventory.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Sale Details</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <h5 class="mb-3">Customer Details</h5>
+
+                {{ sale_form.as_p }}
+
+                <hr>
+
+                <h5 class="mb-3">Sale Items</h5>
+
+                {{ sale_item_set.management_form }}
+
+                {% for form in sale_item_set %}
+                    <div class="border rounded p-3 mb-3">
+                        <h6 class="fw-semibold mb-3">Item {{ forloop.counter }}</h6>
+                        {{ form.as_p }}
+                    </div>
+                {% endfor %}
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i> Save Sale
+                    </button>
+
+                    <a href="{% url 'sale_list' %}" class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

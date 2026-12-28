@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Create Purchase{% endblock %}
+{% block page_content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3 class="fw-bold">Create Purchase</h3>
+        <p class="text-muted">Record new stock purchases from suppliers.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Purchase Details</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-4">
+                    {{ purchaseForm.as_p }}
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">Purchase Items</h5>
+
+                {{ purchaseItemForm.management_form }}
+
+                {% for form in purchaseItemForm %}
+                    <div class="border rounded p-3 mb-3">
+                        <h6 class="fw-semibold mb-3">Item {{ forloop.counter }}</h6>
+                        {{ form.as_p }}
+                    </div>
+                {% endfor %}
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i> Save Purchase
+                    </button>
+
+                    <a href="{% url 'purchase_list' %}" class="btn btn-outline-secondary">Cancel</a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

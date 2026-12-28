@@ -1,0 +1,80 @@
+body {
+    background-color: #f5f7fb;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.main-navbar {
+    min-height: 60px;
+    background-color: #ffffff;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.main-navbar .navbar-brand {
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.sidebar {
+    background-color: #172337;
+    min-height: calc(100vh - 60px);
+}
+
+.sidebar .nav-link,
+.offcanvas .nav-link {
+    color: #b8c4d6;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    transition: 0.2s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active,
+.offcanvas .nav-link:hover,
+.offcanvas .nav-link.active {
+    background-color: #2d405b;
+    color: #ffffff;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.main-content {
+    padding: 15px;
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    .main-navbar {
+        min-height: 65px;
+    }
+
+    .main-navbar .navbar-brand {
+        font-size: 17px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-navbar .navbar-brand {
+        font-size: 19px;
+    }
+
+    .main-content {
+        padding: 30px;
+    }
+
+    .card-body {
+        padding: 24px;
+    }
+}
