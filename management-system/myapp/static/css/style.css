@@ -1,5 +1,14 @@
+:root{
+    --bg-color:#dcdede;
+    --bg-side-color:#0C2B4E;
+    --bg-view-button:#0F67B1;
+    --bg-add-color-light:#0F67B1;
+    --bg-add-color-dark:#0e5691;
+    --bg-cancel-color:#9c9d9d;
+}
+
 body {
-    background-color: #f5f7fb;
+    background-color: var(--bg-color);
     font-family: Arial, sans-serif;
     overflow-x: hidden;
 }
@@ -17,7 +26,7 @@ body {
 }
 
 .sidebar {
-    background-color: #172337;
+    background-color: var(--bg-side-color);
     min-height: calc(100vh - 60px);
 }
 
@@ -51,6 +60,37 @@ body {
     min-width: 0;
 }
 
+.view-btn{
+    border:1px solid var(--bg-view-button) !important;
+    color: var(--bg-view-button);
+}
+
+.view-btn:hover{
+    background-color: var(--bg-view-button) ;
+    color: #ffffff;
+}
+
+.add-data{
+    background-color: var(--bg-add-color-light);
+    border: 1px solid var(--bg-add-color-dark);
+    color: #ffffff;
+}
+
+.add-data:hover{
+    background-color: var(--bg-add-color-dark);
+    color: #ffffff;
+}
+
+.cancel-data{
+    border: 1px solid var(--bg-cancel-color);
+    color: var(--bg-cancel-color);
+}
+
+.cancel-data:hover{
+    background-color: var(--bg-cancel-color);
+    color: #ffffff;
+}
+
 @media (min-width: 768px) {
     .main-navbar {
         min-height: 65px;
@@ -78,3 +118,7 @@ body {
         padding: 24px;
     }
 }
+
+
+
+
