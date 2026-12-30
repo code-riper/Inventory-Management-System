@@ -6,6 +6,7 @@ from django.db import transaction, models
 from django.db.models import F
 from decimal import Decimal 
 from django.contrib import messages
+from django.http import JsonResponse
 
 def adding_categories(request):
     if request.method == 'POST':
@@ -204,3 +205,7 @@ def dashboard(request):
 
     return render(request, 'dashboard.html', context)
 
+def health_check(request):
+    return JsonResponse({
+        'status': 'ok'
+    })
